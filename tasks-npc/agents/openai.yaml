@@ -1,0 +1,4 @@
+interface:
+  display_name: "Tasks-NPC"
+  short_description: "自动同步 GitHub 学习进度，按精简上下文派发五级任务并验收反馈"
+  default_prompt: "使用 $tasks-npc 从仓库读取最新学习进度，按我的梯度领取下一项任务，或继续当前任务并同步反馈。"

@@ -1,0 +1,65 @@
+{
+  "operation_id": "tasks-npc-bootstrap-v1-20261230",
+  "changes": [
+    {
+      "kind": "profile", "id": "learner", "expected_version": 0,
+      "reason": "新档案默认本地存储；启用仓库后仅发布经筛选的学习记录。",
+      "data": {
+        "name": "用户", "trigger": "on_invocation", "supervision": "moderate",
+        "storage": "local_only", "time_zone": "Asia/Shanghai", "hard_deadline_default": null,
+        "deadline_policy": "预计耗时不是承诺；必要时协商截止时间。",
+        "baseline_confirmed": true, "assessment_consent": true,
+        "career": {
+          "target": "AI 原生工业自动化解决方案工程师 / 工业智能化解决方案专家",
+          "industry": "工业机器人与智能物流",
+          "planning_years": [2027, 2028, 2029],
+          "current_context": "工业自动化与机器人项目实施、配置、联调、问题处理。",
+          "ability_calibration": "项目参与经历不等于独立掌握；编码及复杂问题分析能力待验证。",
+          "milestones": {
+            "2027": {"focus": "行业与系统基础", "fault_cases": 10, "sequence_diagrams": 5, "station_analyses": 3},
+            "2028": {"focus": "方案设计", "outputs": ["工位集成方案", "接口通信文档", "售前技术评估", "产能与 ROI 分析", "可复用 AI 工程流程"]},
+            "2029": {"focus": "AI 原生交付", "outputs": ["一类项目技术方案", "可复用行业方案", "可验证的效率或成本改善案例"]}
+          }
+        },
+        "constraints": ["不以纯软件开发为目标", "优先真实项目", "时间不固定", "不因低梯度负面评价", "不为热点频繁换方向"],
+        "current_project": null,
+        "last_weekly_review": null, "last_monthly_assessment": null, "last_quarterly_calibration": null,
+        "source_documents": []
+      }
+    },
+    {
+      "kind": "assessment", "id": "BASELINE-001", "expected_version": 0,
+      "reason": "用户同意首次能力摸底；尚未作答，不预填能力。",
+      "data": {
+        "status": "pending", "question_set": "references/assessment.md:v1",
+        "question_ids": ["Q1", "Q2", "Q3", "Q4", "Q5", "Q6"],
+        "answered": {}, "skipped": [], "next_question": "Q1", "estimated_minutes": 15,
+        "summary": null, "ai_assistance": "unknown"
+      }
+    },
+    {
+      "kind": "ability", "id": "systems", "expected_version": 0, "reason": "初始化六领域，待证据评估。",
+      "data": {"domain": "systems", "name": "工业自动化系统原理", "level": null, "confidence": "unassessed", "target": "L4", "evidence_ids": [], "gaps": [], "review_due": null}
+    },
+    {
+      "kind": "ability", "id": "integration", "expected_version": 0, "reason": "初始化六领域，待证据评估。",
+      "data": {"domain": "integration", "name": "系统集成与技术方案", "level": null, "confidence": "unassessed", "target": "L4", "evidence_ids": [], "gaps": [], "review_due": null}
+    },
+    {
+      "kind": "ability", "id": "diagnosis", "expected_version": 0, "reason": "初始化六领域，待证据评估。",
+      "data": {"domain": "diagnosis", "name": "独立问题分析与工程判断", "level": null, "confidence": "unassessed", "target": "L3-L4", "evidence_ids": [], "gaps": [], "review_due": null}
+    },
+    {
+      "kind": "ability", "id": "ai-engineering", "expected_version": 0, "reason": "初始化六领域，待证据评估。",
+      "data": {"domain": "ai-engineering", "name": "AI 工程化与自动化", "level": null, "confidence": "unassessed", "target": "L3-L4", "evidence_ids": [], "gaps": [], "review_due": null}
+    },
+    {
+      "kind": "ability", "id": "business", "expected_version": 0, "reason": "初始化六领域，待证据评估。",
+      "data": {"domain": "business", "name": "商业与项目管理", "level": null, "confidence": "unassessed", "target": "L3", "evidence_ids": [], "gaps": [], "review_due": null}
+    },
+    {
+      "kind": "ability", "id": "communication", "expected_version": 0, "reason": "初始化六领域，待证据评估。",
+      "data": {"domain": "communication", "name": "沟通、协作与技术表达", "level": null, "confidence": "unassessed", "target": "L3-L4", "evidence_ids": [], "gaps": [], "review_due": null}
+    }
+  ]
+}

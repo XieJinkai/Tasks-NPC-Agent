@@ -1,0 +1,11 @@
+**/config.json
+**/config.local.json
+**/data/
+**/backups/
+**/__pycache__/
+*.pyc
+*.sqlite3*
+*.db
+*.tmp
+state.json
+.env*

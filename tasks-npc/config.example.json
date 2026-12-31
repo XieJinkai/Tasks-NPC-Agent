@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "data_dir": "./data",
+  "python_executable": "python",
+  "time_zone": "Asia/Shanghai",
+  "repository": {
+    "path": "..",
+    "url": "https://github.com/XieJinkai/Tasks-NPC-Agent.git",
+    "enabled": false
+  }
+}
