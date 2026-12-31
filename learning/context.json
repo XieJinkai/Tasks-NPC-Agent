@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "revision": 78,
+  "updated": "2026-12-31",
+  "baseline": {
+    "status": "completed",
+    "answered": 6
+  },
+  "tasks": 1,
+  "passed": 0,
+  "active": {
+    "id": "T-20261230-001",
+    "status": "needs_revision"
+  },
+  "focus": [
+    "汇报时区分已知影响与待验证原因，给出核查项和下次更新时间。",
+    "按同一任务和时间轴区分本地入队、实际发送、业务接收与动作反馈。",
+    "选择不同层面的假设，为每项写出支持和推翻它的具体证据。"
+  ],
+  "skills": [
+    {
+      "name": "设备职责与托盘交接的正常循环理解",
+      "level": "L2",
+      "confidence": "provisional"
+    },
+    {
+      "name": "握手阶段与重发风险的基础理解",
+      "level": "L2",
+      "confidence": "provisional"
+    },
+    {
+      "name": "分层信息采集与任务链路排查",
+      "level": "L2",
+      "confidence": "provisional"
+    },
+    {
+      "name": "客户进度汇报基本要素与事实意识",
+      "level": "L2",
+      "confidence": "provisional"
+    },
+    {
+      "name": "给定简化工况下的基础瓶颈产能计算",
+      "level": "L3",
+      "confidence": "provisional"
+    },
+    {
+      "name": "AI 辅助排障的业务约束与人工验证理解",
+      "level": "L2",
+      "confidence": "provisional"
+    }
+  ],
+  "last_score": {
+    "date": "2026-12-30",
+    "score": 78
+  }
+}
