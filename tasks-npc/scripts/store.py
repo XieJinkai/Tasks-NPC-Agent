@@ -142,6 +142,18 @@ class Ledger:
             source.backup(target)
         return str(destination)
 
+    @staticmethod
+    def _pause_for_next(old, ref, changes):
+        require(isinstance(ref, dict) and isinstance(ref.get('id'), str), 'Missing active task reference')
+        previous = old.get(('task', ref['id']))
+        require(previous and previous['data']['status'] in ACTIVE, 'Task is no longer active')
+        tasks = [c for c in changes if c.get('kind') == 'task']
+        require(len(tasks) == 1 and tasks[0].get('expected_version') == 0,
+                'Replacing an active task requires exactly one new task')
+        return {'kind': 'task', 'id': ref['id'], 'expected_version': ref.get('version'),
+                'reason': '按用户要求换题，保留原任务、证据和验收。',
+                'data': dict(previous['data'], status='paused')}
+
     def apply(self, operation, make_backup=True):
         require(isinstance(operation, dict), "Operation must be an object")
         operation_id = operation.get("operation_id")
@@ -162,6 +174,9 @@ class Ledger:
                 result["replayed"] = True
             else:
                 old = self._objects(conn)
+                # Resolve the reference inside the transaction, after the idempotency check.
+                if 'replace_active' in operation:
+                    changes = [self._pause_for_next(old, operation['replace_active'], changes), *changes]
                 proposed = dict(old)
                 seen = set()
                 changed = []

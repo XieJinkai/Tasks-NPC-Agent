@@ -77,6 +77,8 @@ $npcConfig = Get-Content -LiteralPath .\config.json -Raw | ConvertFrom-Json
 
 同一操作失败后重试必须复用相同 `operation_id` 和内容；已提交重试返回 `replayed: true`，不会重复记录。相同编号换内容会报错。版本冲突时重新读取并整合，不覆盖另一会话的记录。
 
+用户明确换题并选定梯度时，若 `context --next` 返回 `local_active`，将该对象放在 `operation_id` 同级的 `replace_active` 字段中，例如 `"replace_active":{"id":"T-20261230-001","version":7,"status":"needs_revision"}`。编号与版本取自本次结果，不使用示例值。`changes` 只放一条新建任务和相关非任务记录，不放旧任务。脚本按编号和版本在同一事务内暂停旧任务，保留旧内容。版本冲突、新题校验失败时两题都不变，重新读取精简摘要。没有活动任务时省略此字段。
+
 ## 记录类型
 
 每条记录具有 `kind/id/version/data/updated_at`。历史不可删除；纠正通过新版本和明确理由保留旧内容。

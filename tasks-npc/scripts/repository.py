@@ -184,11 +184,11 @@ def exchange(ledger, base, config, write=False, next_task=False):
             result['review_due'] = [v[0] for v in db.execute(
                 "SELECT id FROM objects WHERE kind='ability' AND json_extract(payload,'$.review_due') <= ? "
                 "ORDER BY json_extract(payload,'$.review_due'),id LIMIT 6", (ledger.now()[:10],))]
-            row = db.execute("SELECT id,payload FROM objects WHERE kind='task' AND "
+            row = db.execute("SELECT id,version,payload FROM objects WHERE kind='task' AND "
                              "json_extract(payload,'$.status') NOT IN ('passed','paused','cancelled') LIMIT 1").fetchone()
             if row:
                 data = json.loads(row['payload'])
-                result['local_active'] = {'id': row['id'], 'status': data['status']}
+                result['local_active'] = {'id': row['id'], 'version': row['version'], 'status': data['status']}
                 if not next_task:
                     result['local_active'].update(title=data['title'][:100], first_action=data['first_action'][:220],
                                                   due_at=data.get('due_at'), review_id=data.get('review_id'))
